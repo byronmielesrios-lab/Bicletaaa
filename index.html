@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Trabajo JavaScript - Byron Mieles</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body {
+      background: #f3f4f6;
+      color: #111827;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .container {
+      width: 100%;
+      max-width: 640px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .card {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+    h2 {
+      font-size: 1.15rem;
+      margin-bottom: 14px;
+      color: #1f2937;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    label {
+      font-weight: bold;
+    }
+    select {
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      border: 1px solid #9ca3af;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #111827;
+    }
+    button {
+      padding: 8px 16px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      border: 1px solid #374151;
+      border-radius: 6px;
+      background: #e5e7eb;
+      color: #111827;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #d1d5db;
+    }
+    .cuadro-color {
+      width: 240px;
+      height: 240px;
+      border: 2px solid #374151;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+      color: #111827;
+    }
+    .cuadro-imagen {
+      width: 280px;
+      height: 210px;
+      border: 2px solid #374151;
+      background-color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 8px;
+    }
+    .cuadro-imagen img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    .placeholder-txt {
+      color: #6b7280;
+      font-size: 0.9rem;
+      text-align: center;
+    }
+    footer {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Punto 1: Selector de color en div -->
+    <section class="card">
+      <h2>1. Seleccionar color y mostrar en un cuadro (div)</h2>
+      <div class="controls">
+        <label for="selectColor">Seleccione:</label>
+        <select id="selectColor">
+          <option value="amarillo">Amarillo</option>
+          <option value="azul">Azul</option>
+          <option value="rojo">Rojo</option>
+        </select>
+        <button type="button" id="btnMostrarColor">Mostrar</button>
+      </div>
+      <div id="divColor" class="cuadro-color">
+        <span class="placeholder-txt">Aquí se mostrará el color</span>
+      </div>
+    </section>
+
+    <!-- Punto 2: Selector de imagen en div -->
+    <section class="card">
+      <h2>2. Seleccionar opción y mostrar imagen en un cuadro (div)</h2>
+      <div class="controls">
+        <label for="selectVehiculo">Seleccione:</label>
+        <select id="selectVehiculo">
+          <option value="carro">Carro</option>
+          <option value="moto">Moto</option>
+          <option value="bicicleta">Bicicleta</option>
+        </select>
+        <button type="button" id="btnMostrarImagen">Mostrar</button>
+      </div>
+      <div id="divImagen" class="cuadro-imagen">
+        <span class="placeholder-txt">Aquí se mostrará la imagen</span>
+      </div>
+    </section>
+
+    <footer>Desarrollado por Byron Mieles</footer>
+  </div>
+
+  <script>
+    const selectColor = document.getElementById('selectColor');
+    const btnMostrarColor = document.getElementById('btnMostrarColor');
+    const divColor = document.getElementById('divColor');
+
+    const coloresHex = {
+      amarillo: '#ffff00',
+      azul: '#0000ff',
+      rojo: '#ff0000'
+    };
+
+    btnMostrarColor.addEventListener('click', () => {
+      const elegido = selectColor.value;
+      divColor.style.backgroundColor = coloresHex[elegido] || '#ffffff';
+      divColor.innerHTML = '';
+    });
+
+    const selectVehiculo = document.getElementById('selectVehiculo');
+    const btnMostrarImagen = document.getElementById('btnMostrarImagen');
+    const divImagen = document.getElementById('divImagen');
+
+    // Imágenes SVG integradas para que siempre carguen sin enlaces rotos
+    const imagenesVehiculos = {
+      carro: "data:image/svg+xml;utf8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 140">
+          <rect x="35" y="65" width="190" height="40" rx="10" fill="#2563eb"/>
+          <polygon points="65,65 90,32 165,32 190,65" fill="#3b82f6"/>
+          <polygon points="75,60 94,38 125,38 125,60" fill="#e0f2fe"/>
+          <polygon points="133,38 160,38 178,60 133,60" fill="#e0f2fe"/>
+          <circle cx="78" cy="108" r="20" fill="#111827"/>
+          <circle cx="78" cy="108" r="9" fill="#d1d5db"/>
+          <circle cx="182" cy="108" r="20" fill="#111827"/>
+          <circle cx="182" cy="108" r="9" fill="#d1d5db"/>
+        </svg>
+      `),
+      moto: "data:image/svg+xml;utf8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 140">
+          <circle cx="65" cy="102" r="24" fill="none" stroke="#111827" stroke-width="7"/>
+          <circle cx="195" cy="102" r="24" fill="none" stroke="#111827" stroke-width="7"/>
+          <path d="M65 102 L115 62 L165 62 L195 102" fill="none" stroke="#dc2626" stroke-width="7" stroke-linejoin="round"/>
+          <line x1="155" y1="62" x2="175" y2="34" stroke="#374151" stroke-width="6" stroke-linecap="round"/>
+          <line x1="162" y1="34" x2="188" y2="34" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+          <rect x="102" y="52" width="38" height="12" rx="5" fill="#1f2937"/>
+        </svg>
+      `),
+      bicicleta: "data:image/svg+xml;utf8," + encodeURIComponent(`
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 140">
+          <circle cx="65" cy="102" r="25" fill="none" stroke="#111827" stroke-width="6"/>
+          <circle cx="195" cy="102" r="25" fill="none" stroke="#111827" stroke-width="6"/>
+          <path d="M65 102 L118 102 L156 58 L104 58 Z" fill="none" stroke="#ef4444" stroke-width="6" stroke-linejoin="round"/>
+          <line x1="118" y1="102" x2="104" y2="58" stroke="#ef4444" stroke-width="6"/>
+          <line x1="156" y1="58" x2="195" y2="102" stroke="#111827" stroke-width="5"/>
+          <line x1="156" y1="58" x2="148" y2="36" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+          <line x1="136" y1="36" x2="158" y2="36" stroke="#111827" stroke-width="5" stroke-linecap="round"/>
+          <line x1="92" y1="52" x2="116" y2="52" stroke="#111827" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      `)
+    };
+
+    btnMostrarImagen.addEventListener('click', () => {
+      const elegido = selectVehiculo.value;
+      const src = imagenesVehiculos[elegido];
+      divImagen.innerHTML = `<img src="${src}" alt="${elegido}" />`;
+    });
+  </script>
+</body>
+</html>
